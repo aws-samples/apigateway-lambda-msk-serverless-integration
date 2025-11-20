@@ -45,9 +45,13 @@ public class KafkaHandler  implements RequestHandler<CloudFormationCustomResourc
 
     // KafkaHandler constructor
     public KafkaHandler() {
+        // Get AWS region from environment variable, fallback to US_EAST_1 if not set
+        String regionEnv = System.getenv("AWS_REGION");
+        Region region = regionEnv != null ? Region.of(regionEnv) : Region.US_EAST_1;
+        
         this.kafkaClient = KafkaClient.builder()
                 .httpClientBuilder(UrlConnectionHttpClient.builder())
-                .region(Region.EU_CENTRAL_1)
+                .region(region)
                 .build();
     }
 
